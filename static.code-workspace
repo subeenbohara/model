@@ -1,0 +1,10 @@
+{
+	"folders": [
+		{
+			"path": "../vote-prediction/static"
+		},
+		{
+			"path": "../vote-prediction/template"
+		}
+	]
+}

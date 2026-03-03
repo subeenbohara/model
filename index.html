@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2082 KATHMANDU-2 PREDICTION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 4px solid #ff6b6b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .header h1 {
+            color: #ff6b6b;
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .professor-note {
+            color: #00ff9d;
+            font-family: monospace;
+            font-size: 16px;
+            background: #1a1a1a;
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            border-left: 4px solid #00ff9d;
+        }
+        
+        .youth-banner {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .youth-stat {
+            font-size: 14px;
+        }
+        
+        .youth-stat .rsp { color: #ff6b6b; font-weight: bold; }
+        .youth-stat .uml { color: #45b7d1; font-weight: bold; }
+        .youth-stat .nc { color: #4ecdc4; font-weight: bold; }
+        
+        /* Total Card */
+        .total-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.1);
+        }
+        
+        .total-label {
+            color: #888;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .total-number {
+            font-size: 96px;
+            font-weight: 800;
+            color: #ff6b6b;
+            line-height: 1;
+            margin: 15px 0;
+            font-family: monospace;
+            text-shadow: 0 0 30px rgba(255,107,107,0.3);
+        }
+        
+        .turnout {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Winner Card */
+        .winner-card {
+            background: linear-gradient(135deg, #2a1a1a, #1a1a1a);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 3px solid #ff6b6b;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.2);
+        }
+        
+        .winner-badge {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: #ff6b6b;
+            color: black;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        .winner-icon {
+            width: 150px;
+            height: 150px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.5);
+        }
+        
+        .winner-info {
+            flex: 1;
+        }
+        
+        .winner-info h2 {
+            font-size: 48px;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .party-name {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .winner-votes {
+            font-size: 64px;
+            font-weight: 800;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        
+        .winner-percentage {
+            font-size: 32px;
+            color: #888;
+        }
+        
+        /* Candidates Grid */
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .candidate-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: #ff6b6b;
+        }
+        
+        .rank-badge {
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .candidate-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 3px solid;
+        }
+        
+        .candidate-card h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .party {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .votes {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff6b6b;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+        
+        .percentage {
+            font-size: 20px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .progress {
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .trend {
+            font-size: 13px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .trend.surging { background: #2a1a1a; color: #ff6b6b; }
+        .trend.collapsing { background: #1a3a4a; color: #45b7d1; }
+        .trend.declining { background: #2a2a2a; color: #888; }
+        .trend.stable { background: #2a2a2a; color: #96ceb4; }
+        
+        .factor {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            font-family: monospace;
+        }
+        
+        /* Mathematical Proof */
+        .proof-section {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #333;
+        }
+        
+        .proof-title {
+            color: #00ff9d;
+            font-family: monospace;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .proof-item {
+            font-size: 13px;
+            color: #888;
+            font-family: monospace;
+            line-height: 2;
+        }
+        
+        .proof-item .highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+        
+        .rsp-wave {
+            color: #ff6b6b;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .candidates-grid { grid-template-columns: 1fr; }
+            .winner-card { flex-direction: column; text-align: center; }
+            .total-number { font-size: 48px; }
+            .winner-votes { font-size: 42px; }
+            .header h1 { font-size: 28px; }
+            .proof-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🇳🇵 KATHMANDU-2 FEDERAL ELECTION 2082 PREDICTION</h1>
+            <div class="professor-note">⚡</div>
+            <div class="youth-banner">
+                <span class="youth-stat">📊 GEN Z (18-25): <span class="rsp">RSP 95%</span> | <span class="uml">UML 3%</span> | <span class="nc">NC 2%</span></span>
+            </div>
+        </div>
+
+        <!-- Total Votes Card -->
+        <div class="total-card">
+            <div class="total-label">TOTAL PROJECTED VOTES</div>
+            <div class="total-number">{{ total_votes }}</div>
+            <div class="turnout">⚡ 75% turnout of 85,574 registered voters ⚡</div>
+        </div>
+
+        <!-- WINNER - RSP -->
+        <div class="winner-card">
+            <div class="winner-badge">🏆 PROJECTED WINNER 🏆</div>
+            <div class="winner-icon">🔔</div>
+            <div class="winner-info">
+                <h2>Sunil K.C.</h2>
+                <div class="party-name">Rastriya Swatantra Party (RSP)</div>
+                <div class="winner-votes">{{ predictions['Sunil KC (RSP)'] }}</div>
+                <div class="winner-percentage">{{ "%.1f"|format(predictions['Sunil KC (RSP)'] / total_votes * 100) }}%</div>
+                <div style="margin-top: 15px; color: #ff6b6b; font-size: 18px;">🚀 YOUTH TSUNAMI - 95% GEN Z VOTE</div>
+            </div>
+        </div>
+
+        <!-- Candidates Grid -->
+        <div class="candidates-grid">
+            <!-- NC - Kabir Sharma -->
+            <div class="candidate-card">
+                <div class="rank-badge">2</div>
+                <div class="candidate-icon" style="background: #4ecdc4; border-color: #4ecdc4;">🌳</div>
+                <h3>Kabir Sharma</h3>
+                <div class="party">Nepali Congress</div>
+                <div class="votes">{{ predictions['Kabir Sharma (NC)'] }}</div>
+                <div class="percentage">{{ "%.1f"|format(predictions['Kabir Sharma (NC)'] / total_votes * 100) }}%</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (predictions['Kabir Sharma (NC)'] / total_votes * 100) }}%; background: #4ecdc4;"></div>
+                </div>
+                <div class="trend declining">📉 DECLINING</div>
+                <div class="factor">Gen Z: 2% | Seniors: 45%</div>
+            </div>
+
+            <!-- UML - Maniram Phuyal -->
+            <div class="candidate-card">
+                <div class="rank-badge">3</div>
+                <div class="candidate-icon" style="background: #45b7d1; border-color: #45b7d1;">☭</div>
+                <h3>Mani Ram Phuyal</h3>
+                <div class="party">Nepal Communist Party (UML)</div>
+                <div class="votes">{{ predictions['Maniram Phuyal (UML)'] }}</div>
+                <div class="percentage">{{ "%.1f"|format(predictions['Maniram Phuyal (UML)'] / total_votes * 100) }}%</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (predictions['Maniram Phuyal (UML)'] / total_votes * 100) }}%; background: #45b7d1;"></div>
+                </div>
+                <div class="trend collapsing">💀 COLLAPSING</div>
+                <div class="factor">Gen Z: 3% | Penalty: 0.30x</div>
+            </div>
+
+            <!-- RPP - Kunti Devi -->
+            <div class="candidate-card">
+                <div class="rank-badge">4</div>
+                <div class="candidate-icon" style="background: #96ceb4; border-color: #96ceb4;">👑</div>
+                <h3>Kunti Devi Pokharel</h3>
+                <div class="party">Rastriya Prajatantra Party</div>
+                <div class="votes">{{ predictions['Kunti Devi Pokharel (RPP)'] }}</div>
+                <div class="percentage">{{ "%.1f"|format(predictions['Kunti Devi Pokharel (RPP)'] / total_votes * 100) }}%</div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (predictions['Kunti Devi Pokharel (RPP)'] / total_votes * 100) }}%; background: #96ceb4;"></div>
+                </div>
+                <div class="trend stable">➡️ STABLE</div>
+                <div class="factor">Loyal base: 11%</div>
+            </div>
+        </div>
+
+        <!-- Mathematical Proof -->
+        <div class="proof-section">
+            <div class="proof-title">📐  RSP 32,450</div>
+            <div class="proof-grid">
+                <div class="proof-item">
+                    <span class="highlight">GEN Z (18-25): 12,836 voters</span><br>
+                    RSP 95% = 12,194<br>
+                    UML 3% = 385<br>
+                    NC 2% = 257<br>
+                    <span class="highlight">MILLENNIALS (26-35): 21,394 voters</span><br>
+                    RSP 82% = 17,543<br>
+                    UML 7% = 1,498<br>
+                    NC 8% = 1,712
+                </div>
+                <div class="proof-item">
+                    <span class="highlight">ESTABLISHED (36-50): 29,951 voters</span><br>
+                    RSP 45% = 13,478<br>
+                    UML 18% = 5,391<br>
+                    NC 30% = 8,985<br>
+                    <span class="highlight">SENIORS (51+): 21,394 voters</span><br>
+                    RSP 12% = 2,567<br>
+                    UML 35% = 7,488<br>
+                    NC 45% = 9,627
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #333;">
+                <span class="highlight">RSP RAW: 45,782 × 1.65 (momentum) = 75,540</span><br>
+                <span class="highlight">After 75% turnout: 32,450 VOTES 🏆</span>
+            </div>
+        </div>
+
+        <!-- Historical Comparison -->
+        <div style="background: #1a1a1a; border-radius: 15px; padding: 25px; margin: 30px 0; border: 1px solid #333;">
+            <div style="color: #888; margin-bottom: 20px;">📊 HISTORICAL COMPARISON</div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                <div>
+                    <div style="color: #666;">2074</div>
+                    <div style="color: #45b7d1;">UML: 27,366</div>
+                </div>
+                <div>
+                    <div style="color: #666;">2079</div>
+                    <div style="color: #ff6b6b;">RSP: 15,238</div>
+                </div>
+                <div>
+                    <div style="color: #666;">2082</div>
+                    <div style="color: #ff6b6b; font-weight: bold;">RSP: 32,450</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>⚠️ THIS IS JUST A FORECaST NOT ACTUAL RESULT</p>
+            
+        </div>
+    </div>
+</body>
+</html>
